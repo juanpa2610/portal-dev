@@ -1,0 +1,74 @@
+.diffusion-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.diffusion-filter{border:1px solid var(--line);border-radius:20px;background:#fff;padding:7px 14px;color:#74808a;font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:.18s}
+.diffusion-filter:hover{border-color:var(--wine);color:var(--wine)}
+.diffusion-filter.active{border-color:var(--wine);background:var(--wine);color:#fff}
+.diffusion-filter:focus-visible{outline:3px solid #d6b77e;outline-offset:2px}
+.diffusion-section{margin-top:24px}
+.diffusion-section-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:13px}
+.diffusion-section-heading h2{margin:0;color:var(--ink);font-size:20px;letter-spacing:-.3px}
+.diffusion-section-heading .eyebrow{margin-bottom:5px}
+.diffusion-feature{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);margin:0 0 20px}
+.diffusion-post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.diffusion-post{position:relative;display:flex;flex-direction:column;min-width:0;overflow:visible;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:0 4px 15px rgba(33,45,54,.035)}
+.diffusion-post[hidden]{display:none}
+.diffusion-post[tabindex]{cursor:pointer}
+.diffusion-post[tabindex]:hover,.diffusion-post[tabindex]:focus-visible{border-color:#d6b77e;box-shadow:0 8px 24px rgba(33,45,54,.09);outline:none}
+.diffusion-post-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#f3eee4;border-radius:8px 0 0 8px}
+.diffusion-post-content{display:flex;flex:1;flex-direction:column;padding:16px}
+.diffusion-feature .diffusion-post-content{justify-content:center;padding:24px}
+.diffusion-category{margin-bottom:7px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.8px}
+.diffusion-post h2,.diffusion-post h3{margin:0 0 8px;color:var(--wine);font-size:15px;line-height:1.4}
+.diffusion-post h2{font-size:22px}
+.diffusion-post p{margin:0 0 9px;color:#74808a;font-size:12px;line-height:1.65}
+.diffusion-post .resource-link{margin-top:auto;padding-top:5px}
+.diffusion-post-details{display:none}
+.diffusion-back{display:none;position:absolute;left:-32px;top:18px;z-index:3;align-self:flex-start;margin:0;padding:4px 9px;border:1px solid #ece5e1;border-radius:50%;background:#fff;color:#8f596a;font-size:18px;line-height:1.3;cursor:pointer}
+.diffusion-back:hover,.diffusion-back:focus-visible{background:#f9f5f6;color:var(--wine);outline:2px solid #d6b77e;outline-offset:2px}
+.diffusion-document-preview{overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff}
+.diffusion-document-preview img{display:block;width:100%;height:260px;object-fit:cover;object-position:top center}
+.diffusion-document-preview iframe{display:none;width:100%;height:260px;border:0}
+.diffusion-open-new-tab{display:none}
+.diffusion-pdf-back{display:none;position:absolute;left:-32px;top:44px;z-index:3;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #ece5e1;border-radius:50%;background:#fff;color:#8f596a;font-size:18px;line-height:1.3;cursor:pointer}
+.diffusion-pdf-back:hover,.diffusion-pdf-back:focus-visible{background:#f9f5f6;color:var(--wine);outline:2px solid #d6b77e;outline-offset:2px}
+.diffusion-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.diffusion-video{overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px}
+.diffusion-video-frame{aspect-ratio:16/9;background:#17212a}
+.diffusion-video-frame iframe{display:block;width:100%;height:100%;border:0}
+.diffusion-video>a{display:inline-block;margin:10px 3px 2px;color:var(--wine);font-size:12px;font-weight:700;text-decoration:none}
+.diffusion-video>a:hover{text-decoration:underline}
+#page-difusion[data-view="publication-detail"] .breadcrumb,
+#page-difusion[data-view="publication-detail"] .page-heading,
+#page-difusion[data-view="publication-detail"] .diffusion-filters,
+#page-difusion[data-view="publication-detail"] .diffusion-section:not(.diffusion-posts-section){display:none}
+#page-difusion[data-view="publication-detail"] .diffusion-section-heading{display:none}
+#page-difusion[data-view="publication-detail"] .diffusion-post-grid{grid-template-columns:minmax(0,1fr)}
+#page-difusion[data-view="publication-detail"] .diffusion-post.detail-active{max-width:980px;min-height:320px}
+#page-difusion[data-view="publication-detail"] .diffusion-post.detail-active .diffusion-post-details{display:block}
+#page-difusion[data-view="publication-detail"] .diffusion-post.detail-active .diffusion-back{display:inline-flex}
+#page-difusion[data-view="publication-detail"] .diffusion-feature.detail-active{grid-template-columns:minmax(0,1fr);max-width:980px}
+#page-difusion[data-view="publication-detail"] .diffusion-feature.detail-active .diffusion-post-image{max-height:520px;object-fit:contain;border-radius:8px 8px 0 0}
+#page-difusion[data-view="publication-detail"] .diffusion-post.detail-active .diffusion-post-content{padding:24px}
+#page-difusion[data-view="pdf-detail"] .breadcrumb,
+#page-difusion[data-view="pdf-detail"] .page-heading,
+#page-difusion[data-view="pdf-detail"] .diffusion-feature,
+#page-difusion[data-view="pdf-detail"] .diffusion-filters,
+#page-difusion[data-view="pdf-detail"] .diffusion-posts-section,
+#page-difusion[data-view="pdf-detail"] .diffusion-section:not(.diffusion-document-section){display:none}
+#page-difusion[data-view="pdf-detail"] .diffusion-document-section{position:relative;margin-top:0}
+#page-difusion[data-view="pdf-detail"] .diffusion-pdf-back{display:inline-flex}
+#page-difusion[data-view="pdf-detail"] .diffusion-open-full{display:none}
+#page-difusion[data-view="pdf-detail"] .diffusion-open-new-tab{display:inline}
+#page-difusion[data-view="pdf-detail"] .diffusion-document-preview img{display:none}
+#page-difusion[data-view="pdf-detail"] .diffusion-document-preview iframe{display:block;height:calc(100vh - 260px);min-height:500px}
+
+@media(max-width:900px){
+  .diffusion-post-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .diffusion-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .diffusion-post-grid,.diffusion-video-grid{grid-template-columns:1fr}
+  .diffusion-feature{grid-template-columns:1fr}
+  .diffusion-document-preview img{height:220px}
+  #page-difusion[data-view="pdf-detail"] .diffusion-document-preview iframe{height:calc(100vh - 230px);min-height:420px}
+  .diffusion-section-heading{align-items:flex-start;flex-direction:column}
+}

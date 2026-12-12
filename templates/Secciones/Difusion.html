@@ -1,9 +1,129 @@
 <section class="page" id="page-difusion">
   <div class="breadcrumb">GOBIERNO DEL ESTADO DE VERACRUZ <span>/</span> DIFUSIÓN</div>
-  <div class="page-heading"><div><p class="eyebrow">ACTUALIDAD INSTITUCIONAL</p><h1>Difusión</h1><p class="lead">Noticias, eventos y logros de la comunidad tecnológica de Veracruz.</p></div></div>
-  <div class="resource-grid">
-    <article class="resource-card"><span>UNIDAD DE GÉNERO</span><h3>Formación de enlaces de género</h3><p>Actividades de capacitación y acompañamiento para enlaces institucionales, documentadas en el informe de la Unidad.</p><a class="resource-link" href="#genero">Conocer las actividades ↗</a></article>
-    <article class="resource-card"><span>OFERTA EDUCATIVA</span><h3>Programas de la red estatal</h3><p>Consulta las opciones académicas de los planteles DET.</p><a class="resource-link" href="#oferta">Explorar el catálogo ↗</a></article>
-    <article class="resource-card"><span>ORGANIZACIÓN</span><h3>Manual específico de organización</h3><p>Documento de referencia organizacional DET, edición 2023.</p><a class="resource-link" href="/documentos/manual-organizacion-det-2023.pdf" target="_blank" rel="noopener">Abrir documento ↗</a></article>
+  <div class="page-heading">
+    <div>
+      <h1>Difusión</h1>
+      <p class="lead">Noticias, eventos y logros de la comunidad tecnológica de Veracruz.</p>
+    </div>
   </div>
+
+  <article class="diffusion-post diffusion-feature" data-post-id="coesma" data-category="eventos" tabindex="0" aria-label="Abrir publicación: Concurso Estatal de Matemáticas COESMA 2025">
+    <img class="diffusion-post-image" src="{{ url_for('static', filename='img/curso_matemáticas.png') }}" alt="Concurso Estatal de Matemáticas COESMA 2025 en el Instituto Tecnológico Superior de Coatzacoalcos" loading="lazy">
+    <div class="diffusion-post-content">
+      <button type="button" class="diffusion-back" aria-label="Volver a Eventos y Noticias" title="Volver">←</button>
+      <span class="diffusion-category">EVENTO DESTACADO</span>
+      <h2>COESMA 2025: Concurso Estatal de Matemáticas</h2>
+      <p>El Instituto Tecnológico Superior de Coatzacoalcos será sede de este encuentro estatal de matemáticas.</p>
+      <div class="diffusion-post-details">
+        <p>El Concurso Estatal de Matemáticas reúne a estudiantes de educación tecnológica para participar y compartir sus conocimientos.</p>
+        <p><strong>Sede:</strong> Instituto Tecnológico Superior de Coatzacoalcos<br><strong>Fecha:</strong> 29 de mayo · <strong>Hora:</strong> 9:00 a. m.</p>
+      </div>
+    </div>
+  </article>
+
+  <div class="diffusion-filters" role="group" aria-label="Filtrar publicaciones">
+    <button type="button" class="diffusion-filter active" data-filter="todas" aria-pressed="true">Todas</button>
+    <button type="button" class="diffusion-filter" data-filter="noticias" aria-pressed="false">Noticias</button>
+    <button type="button" class="diffusion-filter" data-filter="eventos" aria-pressed="false">Eventos</button>
+    <button type="button" class="diffusion-filter" data-filter="convocatorias" aria-pressed="false">Convocatorias</button>
+    <button type="button" class="diffusion-filter" data-filter="comunicados" aria-pressed="false">Comunicados</button>
+  </div>
+
+  <section class="diffusion-section diffusion-posts-section" aria-labelledby="diffusionLatestTitle">
+    <div class="diffusion-section-heading">
+      <h2 id="diffusionLatestTitle">Últimas publicaciones</h2>
+    </div>
+    <div class="diffusion-post-grid" id="diffusionPosts">
+      <article class="diffusion-post" data-post-id="curso-emprendedor" data-category="eventos" tabindex="0" aria-label="Abrir publicación: Curso de Capacitación De Emprendedor a Empresario">
+        <div class="diffusion-post-content">
+          <button type="button" class="diffusion-back" aria-label="Volver a Eventos y Noticias" title="Volver">←</button>
+          <span class="diffusion-category">EVENTOS</span>
+          <h3>Curso de Capacitación “De Emprendedor a Empresario”, SEDECOP–DET</h3>
+          <p>Capacitación gratuita para estudiantes, personal docente y administrativo, realizada en coordinación con la Secretaría de Desarrollo Económico y Portuario.</p>
+          <div class="diffusion-post-details">
+            <p>Como parte del convenio de colaboración entre la Secretaría de Educación de Veracruz y la Secretaría de Desarrollo Económico y Portuario, se impartió esta capacitación gratuita para estudiantes, personal docente y administrativo de los planteles.</p>
+            <p>Durante 20 horas se trabajaron temas de pensamiento de diseño, modelo de negocio, costos, operación, recursos humanos, contabilidad y aspectos legales, entre otros.</p>
+            <p>Las actividades se realizaron en sedes de las zonas norte, centro y sur del estado.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="diffusion-post" data-post-id="nombramiento-direccion" data-category="noticias" tabindex="0" aria-label="Abrir publicación: Recibe nombramiento el Director de Educación Tecnológica">
+        <div class="diffusion-post-content">
+          <button type="button" class="diffusion-back" aria-label="Volver a Eventos y Noticias" title="Volver">←</button>
+          <span class="diffusion-category">NOTICIAS</span>
+          <h3>Recibe nombramiento el Director de Educación Tecnológica</h3>
+          <p>Información sobre el nombramiento en la Dirección de Educación Tecnológica de Veracruz.</p>
+          <div class="diffusion-post-details">
+            <p>La Dirección de Educación Tecnológica comparte la noticia del nombramiento de su titular.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="diffusion-post" data-post-id="evaluacion-programa" data-category="comunicados" tabindex="0" aria-label="Abrir publicación: Evaluación de diseño del Programa Presupuestario">
+        <div class="diffusion-post-content">
+          <button type="button" class="diffusion-back" aria-label="Volver a Eventos y Noticias" title="Volver">←</button>
+          <span class="diffusion-category">INFORMACIÓN DE INTERÉS</span>
+          <h3>Evaluación de diseño del Programa Presupuestario</h3>
+          <p>Consulta la información y los documentos publicados por la Secretaría de Educación de Veracruz.</p>
+          <div class="diffusion-post-details">
+            <p>Consulta el Programa Anual de Evaluación y la información relacionada en el portal de la Secretaría de Educación de Veracruz.</p>
+            <a class="resource-link" href="https://www.sev.gob.mx/v1/difusion/pae/" target="_blank" rel="noopener">Consultar informe ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="diffusion-post" data-post-id="anexo-cedulas" data-category="convocatorias" tabindex="0" aria-label="Abrir publicación: Anexos de Cédulas de Trámites o Servicios Estatales">
+        <div class="diffusion-post-content">
+          <button type="button" class="diffusion-back" aria-label="Volver a Eventos y Noticias" title="Volver">←</button>
+          <span class="diffusion-category">DOCUMENTOS PARA PLANTELES</span>
+          <h3>Anexos de Cédulas de Trámites o Servicios Estatales</h3>
+          <p>Documento de anexos de cédulas para los planteles del SESTEV.</p>
+          <div class="diffusion-post-details">
+            <p>Consulta el documento con anexos de cédulas de trámites o servicios estatales de los planteles del SESTEV.</p>
+            <a class="resource-link" href="#difusion/documento/anexo-cedulas">Abrir vista previa completa ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="diffusion-section diffusion-document-section" aria-labelledby="diffusionPdfTitle">
+    <button type="button" class="diffusion-pdf-back" aria-label="Volver a Eventos y Noticias" title="Volver">←</button>
+    <div class="diffusion-section-heading">
+      <div>
+        <p class="eyebrow">DOCUMENTO</p>
+        <h2 id="diffusionPdfTitle">Anexo de Cédulas</h2>
+      </div>
+      <a class="resource-link diffusion-open-full" href="#difusion/documento/anexo-cedulas">Abrir vista completa ↗</a>
+      <a class="resource-link diffusion-open-new-tab" href="/documentos/AnexoCedulas.pdf" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
+    </div>
+    <div class="diffusion-document-preview">
+      <img src="{{ url_for('static', filename='img/anexo-cedulas-preview.png') }}" alt="Vista previa de la primera página del Anexo de Cédulas" loading="lazy">
+      <iframe src="/documentos/AnexoCedulas.pdf" title="Documento completo Anexo de Cédulas de Trámites o Servicios Estatales" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <section class="diffusion-section" aria-labelledby="diffusionVideosTitle">
+    <div class="diffusion-section-heading">
+      <div>
+        <p class="eyebrow">MULTIMEDIA</p>
+        <h2 id="diffusionVideosTitle">Videos</h2>
+      </div>
+    </div>
+    <div class="diffusion-video-grid">
+      <article class="diffusion-video">
+        <div class="diffusion-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/fx3DHMqBwqc?start=47" title="Video de la Dirección de Educación Tecnológica de Veracruz" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <a href="https://www.youtube.com/watch?v=fx3DHMqBwqc&t=47s" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+      </article>
+      <article class="diffusion-video">
+        <div class="diffusion-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/KkNhMXVymRA?start=1" title="Video COPACA de diciembre de 2018" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <a href="https://www.youtube.com/watch?v=KkNhMXVymRA&t=1s" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+      </article>
+    </div>
+  </section>
 </section>

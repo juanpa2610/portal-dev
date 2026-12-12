@@ -8,13 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='oferta-footer-sticky-3') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/inicio.css', v='oferta-footer-sticky-3') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='sidebar-chevron-1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/inicio.css', v='home-news-source-1') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/quienes-somos.css', v='quienes-subviews-1') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/direccion.css', v='direccion-dept-info-2') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/planteles.css', v='oferta-footer-sticky-3') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/oferta.css', v='oferta-footer-sticky-3') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/genero.css', v='oferta-footer-sticky-3') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/difusion.css', v='difusion-content-6') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/Secciones/transparencia.css', v='transparencia-pdf-preview-1') }}">
 </head>
 <body>
 <div class="app-shell">
@@ -27,7 +29,7 @@
     <p class="side-label">MENÚ GENERAL</p>
     <nav class="side-nav" aria-label="Navegación principal">
       <div class="nav-group">
-        <a class="nav-link" href="#quienes-somos" data-page="quienes-somos"><span>›</span> Quiénes somos</a>
+        <a class="nav-link" href="#quienes-somos" data-page="quienes-somos"><span class="nav-chevron" aria-hidden="true">›</span> Quiénes somos</a>
         <div class="sub-nav" aria-label="Submenú Quiénes somos">
           <a class="sub-nav-link" href="#quienes-somos/mision-completa" data-page="quienes-somos" data-sub="mision">Misión</a>
           <a class="sub-nav-link" href="#quienes-somos/vision-completa" data-page="quienes-somos" data-sub="vision">Visión</a>
@@ -36,7 +38,7 @@
         </div>
       </div>
       <div class="nav-group">
-        <a class="nav-link" href="#direccion" data-page="direccion"><span>›</span> Dirección</a>
+        <a class="nav-link" href="#direccion" data-page="direccion"><span class="nav-chevron" aria-hidden="true">›</span> Dirección</a>
         <div class="sub-nav" aria-label="Submenú Dirección">
           <a class="sub-nav-link" href="#direccion/academico" data-page="direccion" data-sub="academico">Departamento Académico</a>
           <a class="sub-nav-link" href="#direccion/planeacion" data-page="direccion" data-sub="planeacion">Departamento de Planeación</a>
@@ -45,23 +47,24 @@
           <a class="sub-nav-link" href="#direccion/juridico" data-page="direccion" data-sub="juridico">Departamento Jurídico</a>
         </div>
       </div>
+      <a class="nav-link" href="#planteles" data-page="planteles"><span class="nav-chevron" aria-hidden="true">›</span> Planteles</a>
+      <a class="nav-link" href="#oferta" data-page="oferta"><span class="nav-chevron" aria-hidden="true">›</span> Oferta educativa</a>
       <div class="nav-group">
-        <a class="nav-link" href="#planteles" data-page="planteles"><span>›</span> Planteles</a>
-        <div class="sub-nav" aria-label="Submenú Planteles">
-          <a class="sub-nav-link" href="#planteles-lista" data-page="planteles" data-sub="planteles">Planteles</a>
-          <a class="sub-nav-link" href="#ubicaciones" data-page="planteles" data-sub="ubicaciones">Ubicaciones</a>
+        <a class="nav-link" href="#difusion" data-page="difusion"><span class="nav-chevron" aria-hidden="true">›</span> Difusión</a>
+        <div class="sub-nav" aria-label="Submenú Difusión">
+          <a class="sub-nav-link" href="#difusion/eventos-noticias" data-page="difusion" data-sub="eventos-noticias">Eventos y Noticias</a>
         </div>
       </div>
       <div class="nav-group">
-        <a class="nav-link" href="#oferta" data-page="oferta"><span>›</span> Oferta educativa</a>
-        <div class="sub-nav" aria-label="Submenú Oferta educativa">
-          <a class="sub-nav-link" href="#oferta-escuelas" data-page="oferta" data-sub="escuelas">Escuelas</a>
-          <a class="sub-nav-link" href="#oferta-carreras" data-page="oferta" data-sub="carreras">Carreras</a>
+        <a class="nav-link" href="#transparencia" data-page="transparencia"><span class="nav-chevron" aria-hidden="true">›</span> Transparencia</a>
+        <div class="sub-nav" aria-label="Submenú Transparencia">
+          <a class="sub-nav-link" href="#transparencia/datos-personales" data-page="transparencia" data-sub="datos-personales">Datos personales</a>
+          <a class="sub-nav-link" href="#transparencia/transparencia-proactiva" data-page="transparencia" data-sub="transparencia-proactiva">Transparencia Proactiva</a>
+          <a class="sub-nav-link" href="#transparencia/denuncias-diot" data-page="transparencia" data-sub="denuncias-diot">Denuncias DIOT</a>
+          <a class="sub-nav-link" href="#transparencia/formatos-solicitudes" data-page="transparencia" data-sub="formatos-solicitudes">Formatos de Solicitudes</a>
         </div>
       </div>
-      <a class="nav-link" href="#" aria-disabled="true" tabindex="-1"><span>›</span> Difusión</a>
-      <a class="nav-link" href="#" aria-disabled="true" tabindex="-1"><span>›</span> Transparencia</a>
-      <a class="nav-link" href="#genero" data-page="genero"><span>›</span> Unidad de Género</a>
+      <a class="nav-link" href="#genero" data-page="genero"><span class="nav-chevron" aria-hidden="true">›</span> Unidad de Género</a>
     </nav>
     <div class="sidebar-help"><b>¿Necesitas orientación?</b><span>Consulta preguntas frecuentes</span></div>
     <div class="sidebar-bottom">Dirección de Educación Tecnológica<br>del Estado de Veracruz</div>
@@ -74,15 +77,25 @@
         <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
         <a class="institution-logo-link" href="#inicio" aria-label="Gobierno de Veracruz, Educación Tecnológica"><img class="institution-logo" src="{{ url_for('static', filename='img/identidad-veracruz-det.png') }}" alt="Gobierno del Estado de Veracruz, SEV, SEMSyS y Dirección de Educación Tecnológica"></a>
         <div class="topbar-spacer"></div>
-        <div class="social-links" aria-label="Redes sociales"><a href="https://www.facebook.com/DETVeracruz/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg></a><a href="https://x.com/comunicacionde3" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.instagram.com/det.ver/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg></a><button id="headerSearch" aria-label="Ir a buscar">⌕</button></div>
+        <div class="social-links" aria-label="Redes sociales"><a href="https://www.facebook.com/DETVeracruz" target="_blank" rel="noopener noreferrer" aria-label="Facebook de la Dirección de Educación Tecnológica" title="Facebook de la DET">f</a><button id="headerSearch" aria-label="Buscar una sección" aria-expanded="false" aria-controls="siteSearch">⌕</button></div>
+        <form class="site-search" id="siteSearch" role="search" hidden>
+          <div class="site-search-field">
+            <input id="siteSearchInput" type="search" aria-label="Buscar una sección" aria-controls="siteSearchResults" aria-expanded="false" placeholder="¿Qué sección buscas?" autocomplete="off">
+            <button type="submit" aria-label="Ir a la primera sección coincidente">Buscar</button>
+          </div>
+          <div class="site-search-results" id="siteSearchResults" role="listbox" aria-label="Secciones disponibles" hidden></div>
+          <p class="site-search-hint" id="siteSearchHint" aria-live="polite">Escribe para buscar una sección.</p>
+        </form>
       </div>
       <nav class="horizontal-nav" aria-label="Secciones">
         <a href="#inicio" data-page="inicio">INICIO</a>
+        <a href="#quienes-somos" data-page="quienes-somos">QUIÉNES SOMOS</a>
         <a href="#direccion" data-page="direccion">DIRECCIÓN</a>
         <a href="#planteles" data-page="planteles">PLANTELES</a>
         <a href="#oferta" data-page="oferta">OFERTA EDUCATIVA</a>
-        <a href="#" class="nav-disabled" aria-disabled="true" tabindex="-1">DIFUSIÓN</a>
+        <a href="#difusion" data-page="difusion">DIFUSIÓN</a>
         <a href="#genero" data-page="genero">UNIDAD DE GÉNERO</a>
+        <a href="#transparencia" data-page="transparencia">TRANSPARENCIA</a>
       </nav>
     </header>
 
@@ -107,7 +120,7 @@
         </div>
       </div>
       <div class="footer-column footer-social">
-        <div class="footer-social-links" aria-label="Redes sociales"><a href="https://www.facebook.com/DETVeracruz/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg></a><a href="https://x.com/comunicacionde3" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.instagram.com/det.ver/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg></a></div>
+        <div class="footer-social-links" aria-label="Redes sociales"><a href="https://www.facebook.com/DETVeracruz" target="_blank" rel="noopener noreferrer" aria-label="Facebook de la Dirección de Educación Tecnológica" title="Facebook de la DET">f</a></div>
         <p>Dirección de Educación Tecnológica del Estado de Veracruz</p>
         <strong>478610 <span>visitas</span></strong>
       </div>
@@ -128,14 +141,14 @@
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="{{ url_for('static', filename='js/app.js', v='direccion-subnav-1') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js', v='sidebar-persistent-1') }}"></script>
 <script src="{{ url_for('static', filename='js/secciones/inicio.js', v='oferta-footer-sticky-3') }}"></script>
 <script src="{{ url_for('static', filename='js/secciones/quienes-somos.js', v='quienes-subviews-1') }}"></script>
 <script src="{{ url_for('static', filename='js/secciones/direccion.js', v='direccion-subnav-2') }}"></script>
 <script src="{{ url_for('static', filename='js/secciones/planteles.js', v='oferta-footer-sticky-3') }}"></script>
 <script src="{{ url_for('static', filename='js/secciones/oferta-educativa.js', v='oferta-footer-sticky-3') }}"></script>
-<script src="{{ url_for('static', filename='js/secciones/difusion.js', v='oferta-footer-sticky-3') }}"></script>
-<script src="{{ url_for('static', filename='js/secciones/transparencia.js', v='oferta-footer-sticky-3') }}"></script>
+<script src="{{ url_for('static', filename='js/secciones/difusion.js', v='difusion-content-5') }}"></script>
+<script src="{{ url_for('static', filename='js/Secciones/Transparencia.js', v='transparencia-jerarquia-1') }}"></script>
 <script src="{{ url_for('static', filename='js/secciones/unidades-genero.js', v='oferta-footer-sticky-3') }}"></script>
 </body>
 </html>

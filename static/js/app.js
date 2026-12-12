@@ -32,6 +32,20 @@ window.PortalDET = {
   state,
   utils: { escapeHTML, formatSiteLabel, normalize, getJSON }
 };
+const desktopSidebarQuery = window.matchMedia("(min-width: 761px)");
+function setSidebarOpen(open) {
+  const isDesktop = desktopSidebarQuery.matches;
+  const sidebar = $("#sidebar");
+  const shell = $(".app-shell");
+  const menuToggle = $("#menuToggle");
+  sidebar.classList.toggle("open", !isDesktop && open);
+  shell.classList.toggle("sidebar-collapsed", isDesktop && !open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+}
+function closeSidebar() {
+  setSidebarOpen(false);
+}
 function setActivePage() {
   const rawHash = (location.hash || "#inicio").slice(1);
   const hashMap = {
@@ -51,12 +65,27 @@ function setActivePage() {
     "direccion/planeacion": { page: "direccion", sub: "planeacion", view: "planeacion" },
     "direccion/vinculacion": { page: "direccion", sub: "vinculacion", view: "vinculacion" },
     "direccion/administrativo": { page: "direccion", sub: "administrativo", view: "administrativo" },
-    "direccion/juridico": { page: "direccion", sub: "juridico", view: "juridico" }
+    "direccion/juridico": { page: "direccion", sub: "juridico", view: "juridico" },
+    "difusion/eventos-noticias": { page: "difusion", sub: "eventos-noticias" },
+    "transparencia/datos-personales": { page: "transparencia", sub: "datos-personales", view: "datos-personales" },
+    "transparencia/datos-personales/avisos-integrales": { page: "transparencia", sub: "datos-personales", view: "avisos-integrales" },
+    "transparencia/transparencia-proactiva": { page: "transparencia", sub: "transparencia-proactiva", view: "transparencia-proactiva" },
+    "transparencia/denuncias-diot": { page: "transparencia", sub: "denuncias-diot", view: "denuncias-diot" },
+    "transparencia/formatos-solicitudes": { page: "transparencia", sub: "formatos-solicitudes", view: "formatos-solicitudes" }
   };
   const documentMatch = rawHash.match(/^quienes-somos\/documento\/(\d+)$/);
+  const diffusionPostMatch = rawHash.match(/^difusion\/publicacion\/([a-z0-9-]+)$/);
+  const diffusionDocumentMatch = rawHash === "difusion/documento/anexo-cedulas";
+  const transparencyDocumentMatch = rawHash.match(/^transparencia\/documento\/(saip-2026|sdap-2026)$/);
   const mapped = documentMatch
     ? { page: "quienes-somos", sub: "manuales", view: "documento-completo" }
-    : hashMap[rawHash];
+    : diffusionPostMatch
+      ? { page: "difusion", sub: "eventos-noticias", view: "publication-detail" }
+      : diffusionDocumentMatch
+        ? { page: "difusion", sub: "eventos-noticias", view: "pdf-detail" }
+        : transparencyDocumentMatch
+          ? { page: "transparencia", sub: "formatos-solicitudes", view: `documento-${transparencyDocumentMatch[1]}` }
+      : hashMap[rawHash];
   const page = mapped ? mapped.page : rawHash;
   const sub = mapped ? mapped.sub : null;
   const view = mapped ? mapped.view || mapped.sub : null;
@@ -79,11 +108,18 @@ function setActivePage() {
     const pageEl = $("#page-direccion");
     if (pageEl) pageEl.dataset.view = view || "all";
   }
+  if (valid === "difusion") {
+    const pageEl = $("#page-difusion");
+    if (pageEl) pageEl.dataset.view = view || "all";
+  }
   if (valid === "quienes-somos") {
     const pageEl = $("#page-quienes-somos");
     if (pageEl) pageEl.dataset.view = view || "all";
   }
-  $("#sidebar").classList.remove("open");
+  if (valid === "transparencia") {
+    const pageEl = $("#page-transparencia");
+    if (pageEl) pageEl.dataset.view = view || "all";
+  }
 }
 function renderPlanteles(items) {
   state.visiblePlanteles = items;
@@ -257,16 +293,119 @@ function closeModal() { $("#modal").classList.remove("open"); $("#modal").setAtt
 
 window.addEventListener("hashchange",setActivePage);
 $("#menuToggle").addEventListener("click",()=>{
-  const open=$("#sidebar").classList.toggle("open");
-  $("#menuToggle").setAttribute("aria-expanded",String(open));
+  const isOpen = desktopSidebarQuery.matches
+    ? !$(".app-shell").classList.contains("sidebar-collapsed")
+    : $("#sidebar").classList.contains("open");
+  setSidebarOpen(!isOpen);
 });
-$("#headerSearch").addEventListener("click",()=>{
-  if (location.hash === "#oferta") {
-    const input = $("#schoolsPanel").hidden ? $("#careerSearch") : $("#schoolSearch");
-    input.focus();
-  } else {
-    location.hash="#planteles";
-    $("#plantelSearch").focus();
+setSidebarOpen(desktopSidebarQuery.matches);
+desktopSidebarQuery.addEventListener("change", event => setSidebarOpen(event.matches));
+document.addEventListener("click",event=>{
+  const sidebar = $("#sidebar");
+  const menuToggle = $("#menuToggle");
+  if (sidebar.contains(event.target) || menuToggle.contains(event.target)) return;
+  const isOpen = desktopSidebarQuery.matches
+    ? !$(".app-shell").classList.contains("sidebar-collapsed")
+    : sidebar.classList.contains("open");
+  if (isOpen) closeSidebar();
+});
+const headerSearch = $("#headerSearch");
+const siteSearch = $("#siteSearch");
+const siteSearchInput = $("#siteSearchInput");
+const siteSearchResults = $("#siteSearchResults");
+const siteSearchHint = $("#siteSearchHint");
+const searchDestinations = [];
+const seenSearchHrefs = new Set();
+$$('#sidebar a[data-page], .horizontal-nav a[data-page]').forEach(link => {
+  const href = link.getAttribute("href");
+  const linkLabel = link.textContent.replace(/\s+/g," ").trim();
+  const parentLabel = link.classList.contains("sub-nav-link")
+    ? link.closest(".nav-group")?.querySelector(".nav-link[data-page]")?.textContent.replace(/\s+/g," ").trim()
+    : "";
+  const label = parentLabel ? `${parentLabel} · ${linkLabel}` : linkLabel;
+  if (!href || seenSearchHrefs.has(href) || !label) return;
+  seenSearchHrefs.add(href);
+  searchDestinations.push({ href, label, normalized: normalize(label) });
+});
+function closeSiteSearch(restoreFocus=false) {
+  siteSearch.hidden = true;
+  siteSearchInput.value = "";
+  siteSearchInput.setAttribute("aria-expanded","false");
+  siteSearchResults.replaceChildren();
+  siteSearchResults.hidden = true;
+  siteSearchHint.textContent = "Escribe para buscar una sección.";
+  headerSearch.setAttribute("aria-expanded","false");
+  if (restoreFocus) headerSearch.focus();
+}
+function openSiteSearch() {
+  siteSearch.hidden = false;
+  headerSearch.setAttribute("aria-expanded","true");
+  siteSearchInput.focus();
+}
+function updateSiteSearchResults() {
+  const query = normalize(siteSearchInput.value);
+  siteSearchResults.replaceChildren();
+  if (!query) {
+    siteSearchResults.hidden = true;
+    siteSearchInput.setAttribute("aria-expanded","false");
+    siteSearchHint.textContent = "Escribe para buscar una sección.";
+    return;
+  }
+  const queryWords = query.split(" ");
+  const matches = searchDestinations.filter(item => {
+    const destinationWords = item.normalized.split(" ");
+    return item.normalized.includes(query)
+      || queryWords.every(word => destinationWords.some(destinationWord => destinationWord.startsWith(word)));
+  }).slice(0,8);
+  siteSearchResults.hidden = false;
+  siteSearchInput.setAttribute("aria-expanded","true");
+  if (!matches.length) {
+    const emptyResult = document.createElement("p");
+    emptyResult.className = "site-search-empty";
+    emptyResult.textContent = "No se encontraron secciones.";
+    siteSearchResults.append(emptyResult);
+    siteSearchHint.textContent = "Prueba con otro término.";
+    return;
+  }
+  matches.forEach(item => {
+    const result = document.createElement("button");
+    result.type = "button";
+    result.className = "site-search-result";
+    result.setAttribute("role","option");
+    result.dataset.searchHref = item.href;
+    result.textContent = item.label;
+    siteSearchResults.append(result);
+  });
+  siteSearchHint.textContent = "Selecciona una sección o presiona Enter para abrir la primera.";
+}
+function navigateToSearchResult(href) {
+  closeSiteSearch();
+  if (location.hash === href) setActivePage();
+  else location.hash = href;
+}
+headerSearch.addEventListener("click",()=>{
+  if (siteSearch.hidden) openSiteSearch();
+  else closeSiteSearch(true);
+});
+siteSearchInput.addEventListener("input",updateSiteSearchResults);
+siteSearch.addEventListener("submit",event=>{
+  event.preventDefault();
+  const firstResult = siteSearchResults.querySelector("[data-search-href]");
+  if (firstResult) navigateToSearchResult(firstResult.dataset.searchHref);
+});
+siteSearchResults.addEventListener("click",event=>{
+  const result = event.target.closest("[data-search-href]");
+  if (result) navigateToSearchResult(result.dataset.searchHref);
+});
+siteSearchInput.addEventListener("keydown",event=>{
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeSiteSearch(true);
+  }
+});
+document.addEventListener("click",event=>{
+  if (!siteSearch.hidden && !siteSearch.contains(event.target) && !headerSearch.contains(event.target)) {
+    closeSiteSearch();
   }
 });
 const slides=$$(".carousel-slide"),dots=$("#carouselDots");
@@ -284,8 +423,8 @@ showSlide(0);restartSlideTimer();
 document.addEventListener("keydown",e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
     e.preventDefault();
-    const current=(location.hash||"#inicio").slice(1);
-    (current==="oferta"?($("#schoolsPanel").hidden?$("#careerSearch"):$("#schoolSearch")):current==="planteles"?$("#plantelSearch"):null)?.focus();
+    if (siteSearch.hidden) openSiteSearch();
+    else siteSearchInput.focus();
   }
 });
 $("#plantelSearch").addEventListener("input",loadPlanteles);
