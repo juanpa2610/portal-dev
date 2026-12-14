@@ -91,6 +91,7 @@ function setActivePage() {
   const view = mapped ? mapped.view || mapped.sub : null;
   const valid = ["inicio","direccion","quienes-somos","planteles","oferta","genero","difusion","transparencia"].includes(page) ? page : "inicio";
   $$(".page").forEach(el => el.classList.toggle("active", el.id === `page-${valid}`));
+  window.scrollTo({ top: 0, behavior: "instant" });
   $$("[data-page]:not(.sub-nav-link)").forEach(el => el.classList.toggle("active", el.dataset.page === valid));
   $$(".nav-group").forEach(group => {
     const parentLink = group.querySelector(".nav-link[data-page]");
